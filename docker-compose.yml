@@ -32,9 +32,9 @@ services:
             restart_policy:
                 condition: any
                 delay: 5s
-        placement:
-            constraints:
-                - node.role == manager
+            placement:
+                constraints:
+                    - node.role == manager
 
 networks:
     core_net:
