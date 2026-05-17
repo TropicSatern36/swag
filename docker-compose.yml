@@ -1,0 +1,41 @@
+services:
+    swag:
+        image: lscr.io/linuxserver/swag:latest
+        cap_add:
+            - NET_ADMIN
+        environment:
+            - PUID=${PUID}
+            - PGID=${PGID}
+            - TZ=${TZ}
+            - URL=${SWAG_URL}
+            - SUBDOMAINS=${SWAG_SUBDOMAINS}
+            - VALIDATION=${SWAG_VALIDATION}
+            - DNSPLUGIN=${SWAG_DNSPLUGIN}
+            - PROPAGATION=${SWAG_PROPAGATION}
+            - SWAG_AUTORELOAD=true
+            - DOCKER_MODS=linuxserver/mods:swag-dashboard
+        volumes:
+            - ${APPDATA}/swag:/config
+        ports:
+            - ${HTTP_PORT}:${HTTP_PORT}
+            - ${HTTPS_PORT}:${HTTPS_PORT}
+        networks:
+            - core_net
+        healthcheck:
+            test: ["CMD", "curl", "--fail", "http://localhost/"]
+            interval: 60s
+            timeout: 10s
+            retries: 20
+            start_period: 5m
+        deploy:
+            replicas: 1
+            restart_policy:
+                condition: any
+                delay: 5s
+        placement:
+            constraints:
+                - node.role == manager
+
+networks:
+    core_net:
+        external: true
