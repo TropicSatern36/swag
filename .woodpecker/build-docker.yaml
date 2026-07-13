@@ -7,11 +7,3 @@ when:
 skip_clone: true
 
 steps:
-    deploy:
-        image: curlimages/curl:latest
-        directory: /tmp
-        environment:
-            DEPLOY_WEBHOOK:
-                from_secret: swag_deploy_webhook
-        commands:
-            - curl -X POST "$DEPLOY_WEBHOOK"
