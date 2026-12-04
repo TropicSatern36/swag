@@ -17,8 +17,11 @@ services:
         volumes:
             - ${APPDATA}/swag:/config
         ports:
-            - ${HTTP_PORT}:${HTTP_PORT}
-            - ${HTTPS_PORT}:${HTTPS_PORT}
+            # - ${HTTP_PORT}:${HTTP_PORT}
+            - target: ${HTTPS_PORT}
+              published: ${HTTPS_PORT}
+              protocol: tcp
+              mode: host
         networks:
             - core_net
         healthcheck:
